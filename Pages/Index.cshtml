@@ -1,0 +1,92 @@
+﻿@page
+@model BookedAndBusy.Pages.IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="text-center mb-4">
+    <h1 class="display-4 fw-bold">Welcome to Booked & Busy</h1>
+    <p class="lead">Track your to-be-read, currently reading, and finished books in one cozy place.</p>
+</div>
+
+<div id="readingCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+    <div class="carousel-inner rounded-3 shadow">
+        <div class="carousel-item active p-5 bg-light">
+            <h3 class="fw-bold">Build your personal library</h3>
+            <p class="mb-0">Store every title you’ve read, loved, or plan to pick up soon.</p>
+        </div>
+        <div class="carousel-item p-5 bg-primary text-white">
+            <h3 class="fw-bold">See your reading stats</h3>
+            <p class="mb-0">Track how many books you’ve completed and your average rating.</p>
+        </div>
+        <div class="carousel-item p-5 bg-secondary text-white">
+            <h3 class="fw-bold">Stay organized</h3>
+            <p class="mb-0">Use search, sorting, and paging to quickly find any title.</p>
+        </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#readingCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#readingCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">Total Books</h5>
+                <p class="display-6 mb-0">@Model.TotalBooks</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">Read</h5>
+                <p class="display-6 mb-0 text-success">@Model.ReadBooks</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">To Be Read</h5>
+                <p class="display-6 mb-0 text-warning">@Model.ToBeReadBooks</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h5 class="card-title">Currently Reading</h5>
+                <p class="display-6 mb-0 text-info">@Model.CurrentlyReadingBooks</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Average Rating</h5>
+                <p class="fs-3 mb-2">@Model.AverageRating.ToString("0.0") / 5</p>
+                <p class="mb-0 text-muted">Based on books you’ve already marked as "Read".</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <h5 class="card-title">Get Started</h5>
+                <p>Add new authors and titles, then track your reading progress.</p>
+                <a class="btn btn-primary me-2" asp-page="/Titles/Create">Add a Book</a>
+                <a class="btn btn-outline-secondary" asp-page="/Titles/Index">View My Books</a>
+            </div>
+        </div>
+    </div>
+</div>

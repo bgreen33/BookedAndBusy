@@ -1,0 +1,54 @@
+@page
+@model BookedAndBusy.Pages.Titles.DetailsModel
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<h1>@Model.Title.BookName</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <dl class="row">
+            <dt class="col-sm-4">Author</dt>
+            <dd class="col-sm-8">
+                <a asp-page="/Authors/Details" asp-route-id="@Model.Title.AuthorId">
+                    @Model.Title.Author?.FullName
+                </a>
+            </dd>
+
+            <dt class="col-sm-4">Status</dt>
+            <dd class="col-sm-8">@Model.Title.ReadingStatus</dd>
+
+            <dt class="col-sm-4">Pages</dt>
+            <dd class="col-sm-8">@Model.Title.PageCount</dd>
+
+            <dt class="col-sm-4">Publication Date</dt>
+            <dd class="col-sm-8">@Model.Title.PublicationDate?.ToShortDateString()</dd>
+
+            <dt class="col-sm-4">ISBN</dt>
+            <dd class="col-sm-8">@Model.Title.ISBN</dd>
+
+            <dt class="col-sm-4">Rating</dt>
+            <dd class="col-sm-8">@Model.Title.Rating?.ToString() ?? "-"</dd>
+
+            <dt class="col-sm-4">Completed</dt>
+            <dd class="col-sm-8">@Model.Title.CompletionDate?.ToShortDateString()</dd>
+        </dl>
+    </div>
+    <div class="col-md-6">
+        <h5>Review</h5>
+        @if (string.IsNullOrWhiteSpace(Model.Title.Review))
+        {
+            <p class="text-muted">No review yet.</p>
+        }
+        else
+        {
+            <p>@Model.Title.Review</p>
+        }
+    </div>
+</div>
+
+<p>
+    <a class="btn btn-primary" asp-page="Edit" asp-route-id="@Model.Title.TitleId">Edit</a>
+    <a class="btn btn-secondary" asp-page="Index">Back to List</a>
+</p>

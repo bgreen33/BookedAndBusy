@@ -1,0 +1,82 @@
+@page
+@model BookedAndBusy.Pages.Titles.CreateModel
+@using BookedAndBusy.Models
+@{
+    ViewData["Title"] = "Add Book";
+}
+
+<h1>Add Book</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-8">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Title.BookName" class="form-label"></label>
+                <input asp-for="Title.BookName" class="form-control" />
+                <span asp-validation-for="Title.BookName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Title.AuthorId" class="form-label"></label>
+                <select asp-for="Title.AuthorId" class="form-select" asp-items="Model.AuthorSelectList">
+                    <option value="">-- Select Author --</option>
+                </select>
+                <span asp-validation-for="Title.AuthorId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Title.PublicationDate" class="form-label"></label>
+                <input asp-for="Title.PublicationDate" class="form-control" />
+                <span asp-validation-for="Title.PublicationDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Title.PageCount" class="form-label"></label>
+                <input asp-for="Title.PageCount" class="form-control" />
+                <span asp-validation-for="Title.PageCount" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Title.ISBN" class="form-label"></label>
+                <input asp-for="Title.ISBN" class="form-control" />
+                <span asp-validation-for="Title.ISBN" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Title.ReadingStatus" class="form-label"></label>
+                <select asp-for="Title.ReadingStatus" class="form-select"
+                        asp-items="Html.GetEnumSelectList<ReadingStatus>()">
+                </select>
+                <span asp-validation-for="Title.ReadingStatus" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Title.Rating" class="form-label"></label>
+                <input asp-for="Title.Rating" class="form-control" />
+                <span asp-validation-for="Title.Rating" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Title.CompletionDate" class="form-label"></label>
+                <input asp-for="Title.CompletionDate" class="form-control" />
+                <span asp-validation-for="Title.CompletionDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Title.Review" class="form-label"></label>
+                <textarea asp-for="Title.Review" class="form-control" rows="4"></textarea>
+                <span asp-validation-for="Title.Review" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

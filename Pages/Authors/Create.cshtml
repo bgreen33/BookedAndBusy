@@ -1,0 +1,47 @@
+@page
+@model BookedAndBusy.Pages.Authors.CreateModel
+@{
+    ViewData["Title"] = "Create Author";
+}
+
+<h1>Create Author</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Author.FirstName" class="form-label"></label>
+                <input asp-for="Author.FirstName" class="form-control" />
+                <span asp-validation-for="Author.FirstName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Author.LastName" class="form-label"></label>
+                <input asp-for="Author.LastName" class="form-control" />
+                <span asp-validation-for="Author.LastName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Author.Age" class="form-label"></label>
+                <input asp-for="Author.Age" class="form-control" />
+                <span asp-validation-for="Author.Age" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Author.Nationality" class="form-label"></label>
+                <input asp-for="Author.Nationality" class="form-control" />
+                <span asp-validation-for="Author.Nationality" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Create</button>
+            <a asp-page="Index" class="btn btn-secondary">Back to List</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
